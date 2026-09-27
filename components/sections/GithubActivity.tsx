@@ -266,7 +266,7 @@ export default function GithubActivity() {
     <section
       ref={sectionRef}
       id="github-activity"
-      className="w-full py-24 relative"
+      className="w-full py-10 sm:py-12 relative"
       style={{ background: "transparent" }}
       aria-labelledby="github-heading"
     >

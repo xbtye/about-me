@@ -119,12 +119,12 @@ export default function Loadout() {
   return (
     <section
       id="loadout"
-      className="w-full py-20"
+      className="w-full py-10 sm:py-12"
       style={{ background: "transparent" }}
       aria-labelledby="loadout-heading"
     >
       {/* Header — constrained */}
-      <div ref={ref} className="max-w-350 mx-auto px-6 lg:px-20 mb-12">
+      <div ref={ref} className="max-w-350 mx-auto px-6 lg:px-20 mb-8">
         <div className="flex items-end gap-6">
           <div className="flex flex-col gap-2">
             <motion.span

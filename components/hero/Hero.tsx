@@ -510,7 +510,7 @@ export default function Hero() {
 
       {/* ── 6: Text content ── */}
       <motion.div
-        className="relative flex flex-col justify-center flex-1 px-6 lg:px-20 pt-24 pb-32 max-w-2xl"
+        className="relative flex flex-col justify-center flex-1 px-6 lg:px-20 pt-20 pb-16 max-w-2xl"
         style={{ zIndex: 15 }}
         initial={{ opacity: 0 }}
         animate={{ opacity: booted ? 1 : 0 }}

@@ -356,13 +356,13 @@ export default function Arsenal() {
   return (
     <section
       id="tools"
-      className="w-full py-24"
+      className="w-full py-10 sm:py-12"
       style={{ background: "transparent" }}
       aria-labelledby="arsenal-heading"
     >
       <div className="max-w-350 mx-auto px-6 lg:px-20">
         {/* Section header */}
-        <div ref={headingRef} className="flex items-end gap-6 mb-14">
+        <div ref={headingRef} className="flex items-end gap-6 mb-8">
           <div className="flex flex-col gap-2">
             <motion.span
               className="font-orbitron text-xs tracking-widest uppercase"

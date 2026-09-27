@@ -68,13 +68,13 @@ export default function Contact() {
   return (
     <section
       id="contact"
-      className="w-full py-24"
+      className="w-full py-10 sm:py-12"
       style={{ background: "transparent" }}
       aria-labelledby="contact-heading"
     >
       <div ref={ref} className="max-w-350 mx-auto px-6 lg:px-20">
         {/* Header */}
-        <div className="flex items-end gap-6 mb-14">
+        <div className="flex items-end gap-6 mb-8">
           <div className="flex flex-col gap-2">
             <motion.span
               className="font-orbitron text-xs tracking-widest uppercase"
@@ -108,7 +108,7 @@ export default function Contact() {
 
         {/* Intro — full width so it doesn't push the portrait down */}
         <motion.p
-          className="text-base mb-12 max-w-lg"
+          className="text-base mb-6 max-w-lg"
           style={{ color: "var(--text-muted)", lineHeight: 1.8 }}
           initial={{ opacity: 0, y: 12 }}
           animate={inView ? { opacity: 1, y: 0 } : {}}

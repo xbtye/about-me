@@ -97,13 +97,13 @@ export default function Capabilities() {
   return (
     <section
       id="capabilities"
-      className="w-full py-24"
+      className="w-full py-10 sm:py-12"
       style={{ background: "transparent" }}
       aria-labelledby="cap-heading"
     >
       <div ref={ref} className="max-w-350 mx-auto px-6 lg:px-20">
         {/* Header */}
-        <div className="flex items-end gap-6 mb-14">
+        <div className="flex items-end gap-6 mb-8">
           <div className="flex flex-col gap-2">
             <motion.span
               className="font-orbitron text-xs tracking-widest uppercase"

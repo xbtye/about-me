@@ -1,5 +1,4 @@
 import Hero from "@/components/hero/Hero";
-import Stats from "@/components/sections/Stats";
 import Arsenal from "@/components/sections/Arsenal";
 import Capabilities from "@/components/sections/Capabilities";
 import Loadout from "@/components/sections/Loadout";
@@ -16,7 +15,6 @@ export default function Home() {
       <WhoamiEgg />
       <main>
         <Hero />
-        <Stats />
         <Arsenal />
         <Capabilities />
         <Loadout />
