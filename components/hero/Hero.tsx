@@ -71,7 +71,7 @@ export default function Hero() {
   return (
     <section
       className="relative w-full min-h-screen flex flex-col overflow-hidden"
-      style={{ background: "#04060a" }}
+      style={{ background: "transparent" }}
       aria-label="Hero section"
     >
       {/* ── 0: Right-positioned character portrait ── */}
