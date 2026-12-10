@@ -628,7 +628,7 @@ export default function Hero() {
           animate={{ opacity: 1 }}
           transition={{ delay: 1.1 }}
         >
-          01 / 06
+          01 / 05
         </motion.span>
 
         {/* Mobile HUD strip */}

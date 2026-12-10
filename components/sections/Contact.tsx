@@ -83,7 +83,7 @@ export default function Contact() {
               animate={inView ? { opacity: 0.6 } : {}}
               transition={{ duration: 0.5 }}
             >
-              06 / 06
+              05 / 05
             </motion.span>
             <motion.h2
               id="contact-heading"
@@ -114,9 +114,9 @@ export default function Contact() {
           animate={inView ? { opacity: 1, y: 0 } : {}}
           transition={{ duration: 0.5, delay: 0.2 }}
         >
-          Looking to strengthen your security posture?{" "}
-          <span style={{ color: "var(--text-primary)" }}>Let&apos;s build together.</span>
-          {" "}Available for SOC internships, security engineering discussions, or collaborating on defensive tools and automation.
+          Wanna lockin wit me?{" "}
+          <span style={{ color: "var(--text-primary)" }}>Let&apos;s cook together.</span>
+          {" "}If you're interested in collaborating and building cool things, feel free to reach out LinkedIn or send an Email. I'll get back to you within 2 business days. Always open to new ideas and projects!
         </motion.p>
 
         {/* Body — two columns on desktop */}

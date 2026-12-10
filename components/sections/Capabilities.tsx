@@ -112,7 +112,7 @@ export default function Capabilities() {
               animate={inView ? { opacity: 0.6 } : {}}
               transition={{ duration: 0.5 }}
             >
-              03 / 06
+              03 / 05
             </motion.span>
             <motion.h2
               id="cap-heading"

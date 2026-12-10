@@ -35,12 +35,6 @@ export default function CursorTrail() {
     resize();
     window.addEventListener("resize", resize);
 
-    const onMove = (e: MouseEvent) => {
-      points.current.push({ x: e.clientX, y: e.clientY, age: 0 });
-      if (points.current.length > MAX_POINTS) points.current.shift();
-    };
-    window.addEventListener("mousemove", onMove, { passive: true });
-
     const render = (now: number) => {
       const dt = now - lastTime.current;
       lastTime.current = now;
@@ -52,7 +46,11 @@ export default function CursorTrail() {
       points.current = points.current.filter((p) => p.age < POINT_LIFETIME);
 
       if (points.current.length < 2) {
-        animId.current = requestAnimationFrame(render);
+        if (points.current.length > 0) {
+          animId.current = requestAnimationFrame(render);
+        } else {
+          animId.current = null;
+        }
         return;
       }
 
@@ -77,10 +75,18 @@ export default function CursorTrail() {
       animId.current = requestAnimationFrame(render);
     };
 
-    animId.current = requestAnimationFrame(render);
+    const onMove = (e: MouseEvent) => {
+      points.current.push({ x: e.clientX, y: e.clientY, age: 0 });
+      if (points.current.length > MAX_POINTS) points.current.shift();
+      if (animId.current === null) {
+        lastTime.current = performance.now();
+        animId.current = requestAnimationFrame(render);
+      }
+    };
+    window.addEventListener("mousemove", onMove, { passive: true });
 
     return () => {
-      if (animId.current) cancelAnimationFrame(animId.current);
+      if (animId.current !== null) cancelAnimationFrame(animId.current);
       window.removeEventListener("resize", resize);
       window.removeEventListener("mousemove", onMove);
     };

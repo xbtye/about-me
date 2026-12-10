@@ -24,7 +24,7 @@ export default function ParticlesBackground() {
             value: "transparent",
           },
         },
-        fpsLimit: 120,
+        fpsLimit: 60,
         interactivity: {
           events: {
             onHover: {
@@ -73,7 +73,7 @@ export default function ParticlesBackground() {
               enable: true,
               area: 800,
             },
-            value: typeof window !== "undefined" && window.innerWidth < 768 ? 40 : 80,
+            value: typeof window !== "undefined" && window.innerWidth < 768 ? 40 : 60,
           },
           opacity: {
             value: 0.5,

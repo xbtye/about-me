@@ -134,7 +134,7 @@ export default function Loadout() {
               animate={inView ? { opacity: 0.6 } : {}}
               transition={{ duration: 0.5 }}
             >
-              04 / 06
+              04 / 05
             </motion.span>
             <motion.h2
               id="loadout-heading"
