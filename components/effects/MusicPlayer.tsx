@@ -27,6 +27,17 @@ export default function MusicPlayer() {
       player.muted = false;
       void player.play().then(() => setPlaying(true)).catch(() => setPlaying(false));
     }
+    const startOnEnter = () => { void video.current?.play().then(() => setPlaying(true)).catch(() => setPlaying(false)); };
+    const startWhileHeld = () => { void video.current?.play().then(() => setPlaying(true)).catch(() => setPlaying(false)); };
+    const stopWhenReleased = () => { video.current?.pause(); setPlaying(false); };
+    window.addEventListener("site:enter", startOnEnter);
+    window.addEventListener("site:hold-start", startWhileHeld);
+    window.addEventListener("site:hold-end", stopWhenReleased);
+    return () => {
+      window.removeEventListener("site:enter", startOnEnter);
+      window.removeEventListener("site:hold-start", startWhileHeld);
+      window.removeEventListener("site:hold-end", stopWhenReleased);
+    };
   }, []);
 
   async function togglePlayback() {
@@ -107,7 +118,7 @@ export default function MusicPlayer() {
       <div className={`lyrics-backdrop ${videoOpen ? "is-visible" : ""}`} onClick={closeVideo}>
         <section className="lyrics-panel video-panel" role="dialog" aria-modal="true" aria-labelledby="video-title" onClick={(event) => event.stopPropagation()}>
           <button className="lyrics-close" onClick={closeVideo} aria-label="Close video"><X size={18} /></button>
-          <span className="lyrics-kicker">NOW PLAYING</span><h2 id="video-title">i don't know why they hate on me...</h2>
+          <span className="lyrics-kicker">NOW PLAYING</span><h2 id="video-title">i don&apos;t know why they hate on me...</h2>
           <video ref={video} className="music-video" src={VIDEO} controls={videoOpen} playsInline preload="metadata" onLoadedMetadata={(event) => setDuration(event.currentTarget.duration || 1)} onPlay={() => setPlaying(true)} onPause={() => setPlaying(false)} onError={() => setAvailable(false)} />
           <span className="video-hint">snakes everywhere bro</span>
         </section>
