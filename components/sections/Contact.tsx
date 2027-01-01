@@ -9,6 +9,31 @@ const LINKEDIN_URL = "https://linkedin.com/in/vishal-kumar-319668325/";
 const GITHUB_URL = "https://github.com/xbtye";
 const EMAIL_URL = "mailto:vs1120204@gmail.com";
 
+function MagneticText({ children }: { children: string }) {
+  const textRef = useRef<HTMLSpanElement>(null);
+  const [pointer, setPointer] = useState<{ x: number; y: number } | null>(null);
+  const letters = Array.from(children);
+
+  return (
+    <span
+      ref={textRef}
+      className="magnetic-text"
+      onPointerMove={(event) => {
+        const bounds = textRef.current?.getBoundingClientRect();
+        if (bounds) setPointer({ x: event.clientX - bounds.left, y: event.clientY - bounds.top });
+      }}
+      onPointerLeave={() => setPointer(null)}
+      aria-label={children}
+    >
+      {letters.map((letter, index) => {
+        const distance = Infinity;
+        const scale = distance < 52 ? 1 + 0.48 * (1 - distance / 52) : 1;
+        return <span key={index} aria-hidden="true" style={{ transform: `scale(${scale})` }}>{letter === " " ? "\u00a0" : letter}</span>;
+      })}
+    </span>
+  );
+}
+
 const channels = [
   {
     id: "linkedin",
@@ -108,9 +133,7 @@ export default function Contact() {
           animate={inView ? { opacity: 1, y: 0 } : {}}
           transition={{ duration: 0.5, delay: 0.2 }}
         >
-          Wanna lockin wit me?{" "}
-          <span style={{ color: "var(--text-primary)" }}>Let&apos;s cook together.</span>
-          {" "}If you&apos;re interested in collaborating and building cool things, feel free to reach out LinkedIn or send an Email. I&apos;ll get back to you within 2 business days. Always open to new ideas and projects!
+          <MagneticText>Wanna lockin wit me? Let&apos;s cook together. If you&apos;re interested in collaborating and building cool things, feel free to reach out LinkedIn or send an Email. I&apos;ll get back to you within 2 business days. Always open to new ideas and projects!</MagneticText>
         </motion.p>
 
         {/* Social links and workspace photos */}

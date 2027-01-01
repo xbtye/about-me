@@ -161,7 +161,7 @@ export default function Hero() {
 
       {/* ── 4.5: VISHAL watermark ── */}
       <div
-        className="absolute inset-x-0 pointer-events-none flex overflow-hidden"
+        className="hero-watermark absolute inset-x-0 flex overflow-hidden"
         style={{ zIndex: 6, top: "6%" }}
         aria-hidden="true"
       >
@@ -535,13 +535,11 @@ export default function Hero() {
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.7, delay: 0.4, ease: [0.22, 1, 0.36, 1] }}
         >
-          <span style={{ color: "var(--text-primary)" }}>EVERY</span>
+          <span className="system-bleeds-word" style={{ color: "var(--text-primary)" }}>{"EVERY".split("").map((letter, index) => <span key={index}>{letter}</span>)}</span>
           <br />
-          <span style={{ color: "var(--text-primary)" }}>SYSTEM</span>
+          <span className="system-bleeds-word" style={{ color: "var(--text-primary)" }}>{"SYSTEM".split("").map((letter, index) => <span key={index}>{letter}</span>)}</span>
           <br />
-          <span style={{ color: "#ff0000", textShadow: "0 0 15px #ff0000" }}>
-            BLEEDS.
-          </span>
+          <span className="system-bleeds-word" style={{ color: "#ff0000", textShadow: "0 0 15px #ff0000" }}>{"BLEEDS.".split("").map((letter, index) => <span key={index}>{letter}</span>)}</span>
         </motion.h1>
 
         {/* Sub */}

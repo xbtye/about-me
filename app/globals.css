@@ -241,6 +241,22 @@ body {
 /* ── Hero VISHAL watermark ────────────────────────────────── */
 .hero-watermark-letter {
   font-size: clamp(5.5rem, 14vw, 13rem);
+  transition: transform 140ms ease-out;
+  transform-origin: center;
+}
+
+.hero-watermark-letter:hover {
+  transform: scale(1.16);
+}
+
+.system-bleeds-word > span {
+  display: inline-block;
+  transform-origin: center;
+  transition: transform 120ms ease-out;
+}
+
+.system-bleeds-word > span:hover {
+  transform: scale(1.22);
 }
 
 @media (max-width: 1023px) {
@@ -295,3 +311,28 @@ body {
 .font-minecraft {
   font-family: var(--font-minecraft), monospace;
 }
+
+.music-widget{position:fixed;z-index:80;right:1.25rem;bottom:1.25rem;display:flex;align-items:center;gap:.75rem;width:min(24rem,calc(100vw - 2rem));padding:.55rem .65rem;border:1px solid rgba(255,255,255,.16);border-radius:999px;background:rgba(13,14,17,.82);color:#f4f4f5;backdrop-filter:blur(18px);box-shadow:0 12px 40px #0008}
+.music-disc{display:grid;place-items:center;width:2.4rem;height:2.4rem;flex:none;border-radius:50%;background:linear-gradient(135deg,#555,#151515);color:#ddd}.music-disc.is-playing{animation:music-spin 5s linear infinite}
+.music-meta{display:flex;flex:1;min-width:0;flex-direction:column;gap:.1rem}.music-meta strong{font-size:.75rem}.music-meta span{overflow:hidden;color:#aaa;font-size:.68rem;text-overflow:ellipsis;white-space:nowrap}
+.music-bars{height:1.5rem;display:flex;align-items:center;gap:2px;color:#c7c7c7}.music-bars i{display:block;width:2px;min-height:3px;border-radius:2px;background:#d5d5d5;transition:height 55ms linear}
+.music-volume-control{display:flex;align-items:center;gap:.25rem}.music-volume-control input{width:4.25rem;height:3px;accent-color:#e7d9c2;cursor:pointer}
+.music-icon-button,.music-play-button,.lyrics-close{display:grid;place-items:center;border:0;cursor:pointer}.music-icon-button{width:2rem;height:2rem;background:transparent;color:#ccc}.music-play-button{width:2.5rem;height:2.5rem;flex:none;border-radius:50%;background:#eee;color:#111}
+.lyrics-backdrop{position:fixed;z-index:90;inset:0;display:grid;place-items:center;padding:1rem;background:#0009;backdrop-filter:blur(8px)}.lyrics-panel{position:relative;width:min(38rem,100%);min-height:22rem;padding:clamp(2rem,7vw,5rem);border:1px solid #ffffff22;border-radius:1.25rem;background:radial-gradient(ellipse at 50% 100%,#4a3828,#111 65%);color:#eee;text-align:center;box-shadow:0 25px 90px #000a}.lyrics-close{position:absolute;top:1rem;right:1rem;width:2rem;height:2rem;border-radius:50%;background:#ffffff14;color:white}.lyrics-kicker{color:#e7c99b;font-size:.7rem;letter-spacing:.24em}.lyrics-panel h2{margin:1rem 0 2rem;font-size:clamp(1.4rem,4vw,2.5rem)}.lyrics-panel p{white-space:pre-wrap;color:#ddd;line-height:2}
+@keyframes music-spin{to{transform:rotate(360deg)}}@keyframes music-pulse{to{opacity:.45;transform:scaleY(.7)}}
+.lyrics-lines{max-height:min(48vh,30rem);overflow:auto;scrollbar-color:#897254 transparent}.lyrics-lines p{margin:.5rem 0;color:#8e8980;line-height:2;transition:color .35s}.lyrics-section-title{margin-top:1.4rem!important;color:#d7b47c!important;font-size:.72rem;letter-spacing:.18em;text-transform:uppercase}.lyric-word{opacity:.17;filter:blur(2px);transition:opacity .45s ease,filter .45s ease,color .45s,text-shadow .45s}.lyric-word.is-revealed{opacity:1;filter:blur(0);color:#f0e5d2;text-shadow:0 0 16px #d6b77a33}.lyrics-gap{height:.35rem}
+@media(max-width:480px){.music-widget{right:.75rem;bottom:.75rem;gap:.4rem}.music-bars{display:none}.music-volume-control input{width:2.75rem}}
+
+.magnetic-text > span {
+  display: inline-block;
+  transform-origin: center;
+  transition: transform 90ms ease-out;
+  will-change: transform;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .magnetic-text > span {
+    transition: none;
+  }
+}
+.lyrics-backdrop{visibility:hidden;opacity:0;pointer-events:none;transition:opacity .2s}.lyrics-backdrop.is-visible{visibility:visible;opacity:1;pointer-events:auto}.video-panel{width:min(58rem,100%);min-height:0;padding:clamp(1.25rem,4vw,2.5rem)}.video-panel h2{padding-right:2rem}.music-video{display:block;width:100%;max-height:70vh;border-radius:.75rem;background:#000}.video-hint{display:block;margin-top:.8rem;color:#b9a88b;font-size:.75rem}

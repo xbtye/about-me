@@ -2,6 +2,7 @@ import type { Metadata, Viewport } from "next";
 import Script from "next/script";
 import { Space_Grotesk, Inter, JetBrains_Mono, Orbitron, Press_Start_2P } from "next/font/google";
 import ParticlesBackground from "@/components/effects/ParticlesBackground";
+import MusicPlayer from "@/components/effects/MusicPlayer";
 import "./globals.css";
 
 const pressStart = Press_Start_2P({
@@ -100,6 +101,7 @@ export default function RootLayout({
       </head>
       <body className="min-h-full flex flex-col antialiased relative">
         <ParticlesBackground />
+        <MusicPlayer />
         <div className="relative z-10 flex flex-col flex-1">
           {children}
         </div>
