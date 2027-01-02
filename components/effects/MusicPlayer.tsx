@@ -4,17 +4,16 @@ import { useEffect, useRef, useState } from "react";
 import { Pause, Play, Video, Volume2, VolumeX, X } from "lucide-react";
 
 const VIDEO = "/video/LEGACY%20-%20PIXY%20%20(Slowed).mp4";
+const INITIAL_VOLUME = 0.4;
 
 export default function MusicPlayer() {
   const video = useRef<HTMLVideoElement>(null);
   const [playing, setPlaying] = useState(false);
   const [muted, setMuted] = useState(false);
-  const [volume, setVolume] = useState(1);
+  const [volume, setVolume] = useState(INITIAL_VOLUME);
   const [videoOpen, setVideoOpen] = useState(false);
   const [available, setAvailable] = useState(true);
   const [levels, setLevels] = useState<number[]>(Array(12).fill(0.12));
-  const [elapsed, setElapsed] = useState(0);
-  const [duration, setDuration] = useState(1);
   const analyserRef = useRef<AnalyserNode | null>(null);
   const contextRef = useRef<AudioContext | null>(null);
   const sourceRef = useRef<MediaElementAudioSourceNode | null>(null);
@@ -23,7 +22,7 @@ export default function MusicPlayer() {
     const player = video.current;
     if (player) {
       player.loop = true;
-      player.volume = 1;
+      player.volume = INITIAL_VOLUME;
       player.muted = false;
       void player.play().then(() => setPlaying(true)).catch(() => setPlaying(false));
     }
@@ -37,28 +36,32 @@ export default function MusicPlayer() {
       window.removeEventListener("site:enter", startOnEnter);
       window.removeEventListener("site:hold-start", startWhileHeld);
       window.removeEventListener("site:hold-end", stopWhenReleased);
+      player?.pause();
     };
   }, []);
+
+  function connectAudioGraph(player: HTMLVideoElement) {
+    if (sourceRef.current || typeof window.AudioContext === "undefined") return;
+
+    const context = contextRef.current ?? new window.AudioContext();
+    const source = context.createMediaElementSource(player);
+    const analyser = context.createAnalyser();
+    analyser.fftSize = 256;
+    analyser.smoothingTimeConstant = 0.78;
+    source.connect(analyser);
+    analyser.connect(context.destination);
+    contextRef.current = context;
+    sourceRef.current = source;
+    analyserRef.current = analyser;
+  }
 
   async function togglePlayback() {
     const player = video.current;
     if (!player) return;
     if (player.paused) {
       try {
-        const AudioContextClass = window.AudioContext;
-        const context = contextRef.current ?? new AudioContextClass();
-        contextRef.current = context;
-        if (!sourceRef.current) {
-          const source = context.createMediaElementSource(player);
-          const analyser = context.createAnalyser();
-          analyser.fftSize = 256;
-          analyser.smoothingTimeConstant = 0.78;
-          source.connect(analyser);
-          analyser.connect(context.destination);
-          sourceRef.current = source;
-          analyserRef.current = analyser;
-        }
-        await context.resume();
+        connectAudioGraph(player);
+        if (contextRef.current?.state === "suspended") await contextRef.current.resume();
         await player.play();
         setPlaying(true);
       } catch { setPlaying(false); }
@@ -84,8 +87,6 @@ export default function MusicPlayer() {
     const analyser = analyserRef.current;
     const samples = new Uint8Array(analyser.frequencyBinCount);
     const timer = window.setInterval(() => {
-      setElapsed(video.current?.currentTime ?? 0);
-      if (video.current?.duration) setDuration(video.current.duration);
       analyser.getByteFrequencyData(samples);
       const next = Array.from({ length: 12 }, (_, index) => {
         const start = Math.floor((index / 12) * samples.length * 0.7);
@@ -119,7 +120,7 @@ export default function MusicPlayer() {
         <section className="lyrics-panel video-panel" role="dialog" aria-modal="true" aria-labelledby="video-title" onClick={(event) => event.stopPropagation()}>
           <button className="lyrics-close" onClick={closeVideo} aria-label="Close video"><X size={18} /></button>
           <span className="lyrics-kicker">NOW PLAYING</span><h2 id="video-title">i don&apos;t know why they hate on me...</h2>
-          <video ref={video} className="music-video" src={VIDEO} controls={videoOpen} playsInline preload="metadata" onLoadedMetadata={(event) => setDuration(event.currentTarget.duration || 1)} onPlay={() => setPlaying(true)} onPause={() => setPlaying(false)} onError={() => setAvailable(false)} />
+          <video ref={video} className="music-video" src={VIDEO} controls={videoOpen} playsInline preload="metadata" onPlay={() => setPlaying(true)} onPause={() => setPlaying(false)} onVolumeChange={(event) => { setVolume(event.currentTarget.volume); setMuted(event.currentTarget.muted); }} onError={() => setAvailable(false)} />
           <span className="video-hint">snakes everywhere bro</span>
         </section>
       </div>

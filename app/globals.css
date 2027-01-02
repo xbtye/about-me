@@ -1,5 +1,17 @@
 @import "tailwindcss";
 
+/* Site-wide custom cursor; unsupported browsers fall back to auto. */
+html,
+body,
+button,
+a,
+[role="button"],
+input,
+textarea,
+select {
+  cursor: url("/cursors/hello-kitty-gundam.ani"), auto !important;
+}
+
 /* ── Design Tokens ──────────────────────────────────────────── */
 :root {
   --bg-void:          #04060a;
